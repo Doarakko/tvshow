@@ -25,7 +25,7 @@ tvshow -h
 ```
 
 ```
-tvshow 0.0.3
+tvshow 0.1.3
 
 USAGE:
     tvshow [OPTIONS] [SUBCOMMAND]
