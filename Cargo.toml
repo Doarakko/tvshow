@@ -4,7 +4,6 @@ version = "0.1.3"
 edition = "2021"
 license-file = "LICENSE"
 description = "Display Japanese TV schedules in the terminal."
-homepage = "https://github.com/Doarakko/tvshow"
 repository = "https://github.com/Doarakko/tvshow"
 readme = "README.md"
 
