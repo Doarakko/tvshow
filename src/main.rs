@@ -6,10 +6,18 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 #[derive(StructOpt)]
 struct Cli {
+    #[structopt(subcommand)]
+    command: Option<Command>,
     #[structopt(short = "a", long = "area", default_value = "東京")]
     area: String,
     #[structopt(short = "t", long = "hours", default_value = "12")]
     hours: i64,
+}
+
+#[derive(StructOpt)]
+enum Command {
+    /// List the names accepted by --area
+    Area,
 }
 
 #[derive(Debug, PartialEq)]
@@ -95,6 +103,11 @@ const MAX_CHANNELS: usize = 8;
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Cli::from_args();
+
+    if let Some(Command::Area) = args.command {
+        println!("{}", area_names());
+        return Ok(());
+    }
 
     let area_id = match resolve_area_id(&args.area) {
         Some(id) => id,
@@ -988,6 +1001,21 @@ mod tests {
     }
 
     // ---------- resolve_area_id / area_names ----------
+
+    #[test]
+    fn area_subcommand_is_distinct_from_the_schedule_option() {
+        let list = Cli::from_iter_safe(["tvshow", "area"]).unwrap();
+        assert!(matches!(list.command, Some(Command::Area)));
+
+        let schedule = Cli::from_iter_safe(["tvshow", "--area", "福岡", "-t", "10"]).unwrap();
+        assert!(schedule.command.is_none());
+        assert_eq!(schedule.area, "福岡");
+        assert_eq!(schedule.hours, 10);
+
+        let default = Cli::from_iter_safe(["tvshow"]).unwrap();
+        assert!(default.command.is_none());
+        assert_eq!(default.area, "東京");
+    }
 
     #[test]
     fn resolve_area_id_maps_known_areas() {

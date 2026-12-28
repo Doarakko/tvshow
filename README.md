@@ -25,10 +25,10 @@ tvshow -h
 ```
 
 ```
-tvshow 0.1.2
+tvshow 0.0.3
 
 USAGE:
-    tvshow [OPTIONS]
+    tvshow [OPTIONS] [SUBCOMMAND]
 
 FLAGS:
     -h, --help       Prints help information
@@ -37,9 +37,21 @@ FLAGS:
 OPTIONS:
     -a, --area <area>       [default: 東京]
     -t, --hours <hours>     [default: 12]
+
+SUBCOMMANDS:
+    area    List the names accepted by --area
+    help    Prints this message or the help of the given subcommand(s)
 ```
 
 ## Example
+
+List the supported area names without fetching a schedule.
+
+```bash
+tvshow area
+```
+
+Use one of these names with `--area` or `-a`.
 
 ```bash
 tvshow -a 福岡 -t 10
