@@ -1,6 +1,6 @@
 [package]
 name = "tvshow"
-version = "0.0.3"
+version = "0.1.3"
 edition = "2021"
 license-file = "LICENSE"
 description = "Display Japanese TV schedules in the terminal."
